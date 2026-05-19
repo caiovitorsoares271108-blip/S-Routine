@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-function require(key: string, fallback?: string): string {
+function requireEnv(key: string, fallback?: string): string {
   const value = process.env[key] ?? fallback;
   if (!value) throw new Error(`Variável de ambiente obrigatória não definida: ${key}`);
   return value;
@@ -17,11 +17,11 @@ export const env = {
   NODE_ENV:        optional("NODE_ENV", "development"),
 
   // Supabase
-  SUPABASE_URL:    require("SUPABASE_URL"),
-  SUPABASE_KEY:    require("SUPABASE_SERVICE_KEY", process.env["SUPABASE_KEY"] ?? ""),
+  SUPABASE_URL:    requireEnv("SUPABASE_URL"),
+  SUPABASE_KEY:    requireEnv("SUPABASE_SERVICE_KEY", process.env["SUPABASE_KEY"] ?? ""),
 
   // JWT
-  JWT_SECRET:      require("JWT_SECRET", "super-secret-dev-key-change-in-prod"),
+  JWT_SECRET:      requireEnv("JWT_SECRET", "super-secret-dev-key-change-in-prod"),
   JWT_EXPIRES_IN:  optional("JWT_EXPIRES_IN", "7d"),
 
   // Provedores de IA (pelo menos um deve estar configurado)
