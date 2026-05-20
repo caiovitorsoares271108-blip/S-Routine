@@ -10,7 +10,9 @@ export class AppError extends Error {
   ) {
     super(message);
     Object.setPrototypeOf(this, new.target.prototype);
-    Error.captureStackTrace(this);
+    if (Error.captureStackTrace) {
+      Error.captureStackTrace(this, this.constructor);
+    }
   }
 }
 
